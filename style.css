@@ -1,0 +1,463 @@
+:root {
+  --bg: #f6f7ff;
+  --card: #ffffff;
+  --text: #111827;
+  --muted: #6b7280;
+  --primary: #6f50ff;
+  --secondary: #2fa3ff;
+  --shadow: 0 24px 60px rgba(40, 32, 85, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  overflow-x: hidden;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: radial-gradient(circle at top left, rgba(111, 80, 255, 0.18), transparent 30%),
+    radial-gradient(circle at bottom right, rgba(45, 163, 255, 0.14), transparent 25%),
+    var(--bg);
+  color: var(--text);
+}
+
+button,
+textarea,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app-shell {
+  max-width: 520px;
+  margin: 0 auto;
+  min-height: 100vh;
+  padding: 18px;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 18px;
+}
+
+.topbar {
+  background: linear-gradient(135deg, rgba(191, 180, 241, 0.95), rgba(45, 163, 255, 0.95));
+  border-radius: 20px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: var(--shadow);
+}
+
+.logo {
+  height: 130px;
+  width: auto;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(15,23,42,0.08);
+
+  display: block;
+  margin: 0 auto;
+}
+
+.clear-btn {
+  margin: 0;
+  border: none;
+  background: rgba(255,255,255,0.16);
+  color: rgb(45, 163, 255, 0.95);
+  padding: 6px 10px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.topbar-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.content-area {
+  display: grid;
+  gap: 18px;
+}
+
+/* ====== GRID DA HOME (correção principal) ====== */
+.home-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  /* impede que as linhas do grid estiquem os cards para preencher altura */
+  grid-auto-rows: min-content;
+  align-content: start;
+  gap: 12px;
+}
+
+/* ====== CARD DE CATEGORIA (agora compacto, não gigante) ====== */
+.category-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  box-shadow: 0 10px 22px rgba(111, 80, 255, 0.08);
+  color: var(--text);
+  /* altura controlada pelo conteúdo, não pela célula do grid */
+  height: auto;
+  width: 100%;
+  text-align: left;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.category-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 26px rgba(111, 80, 255, 0.12);
+}
+
+.category-icon {
+  font-size: 1.3rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.category-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.category-info span {
+  display: block;
+  font-weight: 700;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.category-add {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white;
+  display: grid;
+  place-items: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.category-view {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.view-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  order: 2;
+}
+
+.view-header > div {
+  flex: 1;
+  text-align: center;
+}
+
+.view-actions {
+  display: flex;
+  justify-content: center;
+  order: 1;
+}
+
+.cards-panel {
+  order: 3;
+}
+
+.back-btn {
+  border: none;
+  background: rgba(111, 80, 255, 0.10);
+  color: var(--primary);
+  border-radius: 12px;
+  padding: 8px 10px;
+}
+
+.view-label {
+  margin: 0 0 6px;
+  color: var(--muted);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+.view-header h2 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.view-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.primary-btn {
+  border: none;
+  border-radius: 12px;
+  padding: 10px 14px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white;
+  font-weight: 800;
+  font-size: 0.95rem;
+  align-self: flex-start;
+  align-items: right;
+  width: auto;
+  height: auto;
+}
+
+.cards-panel {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+.card {
+  background: white;
+  border-radius: 22px;
+  padding: 18px;
+  border: 1px solid #eef2ff;
+  box-shadow: 0 18px 35px rgba(15, 23, 42, 0.06);
+  max-width: 100%;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.card-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+}
+
+.card h3 {
+  margin: 0 0 10px;
+  font-size: 1rem;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  white-space: pre-wrap;
+  min-width: 0;
+}
+
+.card p,
+.card small {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.item-date {
+  display: inline-flex;
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(45, 163, 255, 0.12);
+  color: #1d4ed8;
+  font-size: 0.9rem;
+}
+
+.card-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+.card-action {
+  border: none;
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.card-action.edit {
+  background: rgba(111, 80, 255, 0.12);
+  color: var(--primary);
+}
+
+.card-action.delete {
+  background: rgba(255, 95, 87, 0.12);
+  color: #dc2626;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(15, 23, 42, 0.35);
+  z-index: 10;
+}
+
+.hidden {
+  display: none;
+}
+
+.modal-card {
+  width: min(92vw, 440px);
+  background: white;
+  border-radius: 28px;
+  padding: 22px;
+  box-shadow: var(--shadow);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.close-btn {
+  border: none;
+  background: #eef2ff;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  font-size: 1rem;
+}
+
+.form-card {
+  padding: 0;
+}
+
+.modal-form {
+  display: grid;
+  gap: 16px;
+}
+
+.form-field {
+  display: grid;
+  gap: 8px;
+}
+
+.form-extra { margin-bottom: 8px; }
+
+#toastContainer {
+  position: fixed;
+  right: 16px;
+  bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 9999;
+}
+
+.toast {
+  background: rgba(15,23,42,0.95);
+  color: white;
+  padding: 10px 14px;
+  border-radius: 12px;
+  transform: translateY(8px);
+  opacity: 0;
+  transition: all 280ms ease;
+  box-shadow: 0 6px 18px rgba(2,6,23,0.35);
+}
+
+.toast.visible { transform: translateY(0); opacity: 1; }
+
+/* test sound button removed */
+
+/* calculator styles for 'contas' modal */
+.calc-wrap {
+  display: grid;
+  gap: 8px;
+  margin-top: 6px;
+}
+.calc-display {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  font-size: 1rem;
+  text-align: right;
+  background: #fff;
+}
+.calc-buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.calc-button {
+  padding: 10px 8px;
+  border-radius: 10px;
+  border: none;
+  background: rgba(111,80,255,0.08);
+  color: var(--primary);
+  font-weight: 700;
+  cursor: pointer;
+}
+.calc-button.op { background: rgba(47,163,255,0.12); color: var(--secondary); }
+.calc-button.equal { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; grid-column: span 2; }
+
+.item-amount { display: inline-block; margin-left: 8px; color: var(--muted); font-weight: 700; }
+
+.form-field label {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+textarea,
+input[type="date"] {
+  width: 100%;
+  border: 1px solid #d1d5db;
+  border-radius: 16px;
+  padding: 14px 16px;
+  font-size: 1rem;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.submit-btn {
+  border: none;
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white;
+  font-weight: 800;
+  font-size: 0.96rem;
+}
+
+@media (max-width: 520px) {
+  .app-shell {
+    padding: 14px;
+  }
+
+  .modal-card {
+    border-radius: 20px;
+  }
+
+  .home-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .category-card {
+    padding: 12px 14px;
+  }
+}

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hazuni List</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <img src="logo.png" alt="Hazuni Logo" class="logo" />
+        
+      </header>
+
+      <main class="content-area">
+        <section class="home-grid" id="homeGrid"></section>
+
+        <section class="category-view hidden" id="categoryView">
+          <div class="view-header">
+            <button class="back-btn" id="backBtn">← Voltar</button>
+            <button class="back-btn" title="Limpar todos os dados" aria-label="Limpar todos os dados">🗑️ Limpar</button>
+            <button class="back-btn" id="openAddItem">+ Adicionar item</button>
+            <div>
+              <p class="view-label" id="viewLabel">Categoria</p>
+              <h2 id="pageTitle"></h2>
+            </div>
+          </div>
+
+          <div class="view-actions">
+            
+          </div>
+
+          <div class="cards-panel" id="cardsPanel"></div>
+        </section>
+      </main>
+    </div>
+
+    <div class="modal hidden" id="formOverlay">
+      <div class="modal-card form-card">
+        <div class="modal-header">
+          <h2 id="formTitle">Novo item</h2>
+          <button class="close-btn" id="closeForm">✕</button>
+        </div>
+        <form id="itemForm" class="modal-form">
+          <div class="form-field">
+            <label for="textInput">Descrição</label>
+            <textarea id="textInput" name="text" rows="3" placeholder="Insira a descrição" required></textarea>
+          </div>
+          <div class="form-field">
+            <label for="dateInput">Data</label>
+            <input id="dateInput" name="date" type="date" required />
+          </div>
+          <button type="submit" class="submit-btn">Salvar</button>
+        </form>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
